@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRIDE — Run Your Way Out</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0D0D0D;
+    --orange: #E84F2B;
+    --cream: #F5F0E8;
+    --mid: #8A8A8A;
+    --light: #C8C8C0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(245,240,232,0.07);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--black);
+    border: 2px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .nav-mark::before {
+    content: '';
+    width: 2px;
+    height: 16px;
+    background: var(--orange);
+    transform: rotate(-15deg) translateX(-3px);
+    position: absolute;
+  }
+
+  .nav-mark::after {
+    content: '';
+    width: 2px;
+    height: 16px;
+    background: var(--cream);
+    transform: rotate(-15deg) translateX(3px);
+    position: absolute;
+  }
+
+  .nav-wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--light);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: var(--cream) !important;
+    padding: 10px 22px;
+    font-weight: 600 !important;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .nav-hamburger span {
+    width: 24px;
+    height: 2px;
+    background: var(--cream);
+    display: block;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+  }
+
+  .hero-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(72px, 8vw, 110px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+
+  .hero-headline .accent { color: var(--orange); }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--light);
+    max-width: 420px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--cream);
+    padding: 16px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-secondary {
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--cream);
+    padding: 16px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--cream); transform: translateY(-1px); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 280px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.03);
+    line-height: 1;
+    right: -40px;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    gap: 1px;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-stat {
+    padding: 40px 50px;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hero-stat:last-child {
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--mid);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section {
+    padding: 100px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: 100%;
+    padding: 100px 0;
+    margin: 0;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(42px, 5vw, 64px);
+    text-transform: uppercase;
+    color: var(--cream);
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+
+  .section-body {
+    font-size: 17px;
+    color: var(--light);
+    max-width: 560px;
+    line-height: 1.75;
+  }
+
+  /* ─── ABOUT / MISSION ─── */
+  #about {
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 16px;
+  }
+
+  .about-card {
+    border-left: 3px solid var(--orange);
+    padding: 0 0 0 24px;
+  }
+
+  .about-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .about-card p {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* ─── COACHING ─── */
+  #coaching {
+    background: var(--cream);
+    color: var(--black);
+    max-width: 100%;
+    padding: 100px 80px;
+  }
+
+  #coaching .section-title { color: var(--black); }
+  #coaching .section-body { color: #444; }
+
+  .coaching-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .coaching-card {
+    background: var(--white);
+    padding: 48px 40px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+    max-width: 600px;
+  }
+
+  .coaching-card:hover { transform: translateY(-4px); }
+
+  .coaching-card.featured {
+    background: var(--black);
+    color: var(--cream);
+  }
+
+  .coaching-card.featured .card-price { color: var(--orange); }
+  .coaching-card.featured .card-label { color: var(--mid); }
+  .coaching-card.featured .card-feature { color: var(--light); border-color: rgba(245,240,232,0.1); }
+  .coaching-card.featured .card-title { color: var(--cream); }
+  .coaching-card.featured .card-desc { color: var(--light); }
+
+  .card-badge {
+    position: absolute;
+    top: -12px;
+    right: 32px;
+    background: var(--orange);
+    color: var(--cream);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+  }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .card-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 52px;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .card-price span {
+    font-size: 20px;
+    font-weight: 400;
+    opacity: 0.6;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .card-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex: 1;
+  }
+
+  .card-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: #333;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .card-feature:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .card-feature::before {
+    content: '→';
+    color: var(--orange);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-btn {
+    display: block;
+    text-align: center;
+    padding: 14px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: var(--black);
+    color: var(--cream);
+  }
+
+  .coaching-card.featured .card-btn {
+    background: var(--orange);
+    color: var(--cream);
+  }
+
+  .card-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ─── PROGRAMMES ─── */
+  #programmes {
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .programmes-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 64px;
+    align-items: end;
+  }
+
+  .programme-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .programme-card {
+    background: rgba(245,240,232,0.04);
+    padding: 48px 40px;
+    border: 1px solid rgba(245,240,232,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: background 0.3s;
+  }
+
+  .programme-card:hover { background: rgba(245,240,232,0.07); }
+
+  .programme-card.dark {
+    background: rgba(232,79,43,0.08);
+    border-color: rgba(232,79,43,0.2);
+  }
+
+  .programme-card.dark:hover { background: rgba(232,79,43,0.14); }
+
+  .prog-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .prog-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    text-transform: uppercase;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .prog-desc {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .prog-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .prog-price small {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--mid);
+    font-family: 'Barlow', sans-serif;
+    margin-left: 4px;
+  }
+
+  .prog-btn {
+    display: inline-block;
+    border: 1px solid rgba(245,240,232,0.25);
+    color: var(--cream);
+    padding: 12px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    align-self: flex-start;
+  }
+
+  .prog-btn:hover { background: var(--cream); color: var(--black); }
+
+  /* ─── WHY ─── */
+  #why {
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .why-block {
+    padding: 40px 36px;
+    border: 1px solid rgba(245,240,232,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .why-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: rgba(245,240,232,0.06);
+    line-height: 1;
+  }
+
+  .why-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+
+  .why-desc {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    background: rgba(245,240,232,0.03);
+    border-top: 1px solid rgba(245,240,232,0.08);
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    padding: 100px 80px;
+    max-width: 100%;
+  }
+
+  .testimonials-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .testi-card {
+    padding: 48px 40px;
+    background: rgba(245,240,232,0.04);
+    border: 1px solid rgba(245,240,232,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .testi-quote {
+    font-size: 36px;
+    color: var(--orange);
+    font-family: Georgia, serif;
+    line-height: 1;
+    margin-bottom: -8px;
+  }
+
+  .testi-text {
+    font-size: 16px;
+    color: var(--cream);
+    line-height: 1.7;
+    font-style: italic;
+    flex: 1;
+  }
+
+  .testi-author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(245,240,232,0.1);
+  }
+
+  .testi-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+
+  .testi-detail {
+    font-size: 12px;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(245,240,232,0.05);
+    border: 1px solid rgba(245,240,232,0.12);
+    color: var(--cream);
+    padding: 14px 18px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+
+  .form-group select option {
+    background: var(--black);
+    color: var(--cream);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--orange);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-submit {
+    background: var(--orange);
+    color: var(--cream);
+    border: none;
+    padding: 18px 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    align-self: flex-start;
+    width: 100%;
+  }
+
+  .form-submit:hover { opacity: 0.85; }
+
+  .form-note {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 60px;
+  }
+
+  .contact-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .contact-info p {
+    font-size: 16px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .detail-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .detail-value {
+    font-size: 15px;
+    color: var(--cream);
+  }
+
+  .detail-value a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .detail-value a:hover { color: var(--orange); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid rgba(245,240,232,0.08);
+    padding: 48px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--cream); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── MOBILE MENU ─── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--black);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding-top: 80px;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .mobile-menu a:hover { color: var(--orange); }
+
+  /* ─── FORM SUCCESS ─── */
+  .form-success {
+    display: none;
+    padding: 24px;
+    background: rgba(232,79,43,0.1);
+    border: 1px solid var(--orange);
+    color: var(--cream);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    nav { padding: 16px 32px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 32px 40px; }
+    .hero-right { display: none; }
+
+    section { padding: 72px 32px; }
+    #coaching { padding: 72px 32px; }
+    #testimonials { padding: 72px 32px; }
+    footer { padding: 36px 32px; flex-direction: column; gap: 24px; text-align: center; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .coaching-grid { grid-template-columns: 1fr; }
+    .programme-cards { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .programmes-header { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-headline { font-size: 64px; }
+    .hero-buttons { flex-direction: column; }
+    .btn-primary, .btn-secondary { text-align: center; }
+    .footer-links { flex-direction: column; align-items: center; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-mark"></div>
+    <span class="nav-wordmark">STRIDE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#coaching">Coaching</a></li>
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#why">Why Running</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Call</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#coaching" onclick="toggleMenu()">Coaching</a>
+  <a href="#programmes" onclick="toggleMenu()">Programmes</a>
+  <a href="#why" onclick="toggleMenu()">Why Running</a>
+  <a href="#contact" onclick="toggleMenu()">Book a Call</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero" style="padding: 0; max-width: 100%;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Running-Based Mental Health Coaching</p>
+    <h1 class="hero-headline">
+      Run<br>Your<br>Way<br><span class="accent">Out.</span>
+    </h1>
+    <p class="hero-sub">
+      For young people aged 16–25 who feel stuck, low, or lost. No waiting lists. No jargon. Just movement — and a coach who gives a damn.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Book a Free Discovery Call</a>
+      <a href="#coaching" class="btn-secondary">See Coaching Options</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-text">STRIDE</div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num">1 in 6</div>
+        <div class="stat-label">Young people in England experience a mental health condition</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">18wk+</div>
+        <div class="stat-label">Average NHS therapy wait — STRIDE starts in days</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">16min</div>
+        <div class="stat-label">Running starts improving mood — measurably</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <p class="section-label">The Mission</p>
+      <h2 class="section-title">Not A Therapy Brand.<br>Not A Fitness Brand.</h2>
+      <p class="section-body" style="margin-top: 24px;">
+        STRIDE sits deliberately in between. Built on the insight that young people don't need more waiting lists — they need movement, accountability, and someone who has been where they are.
+        <br><br>
+        Running is the vehicle. Direction is the destination.
+      </p>
+      <p class="section-body" style="margin-top: 20px; font-style: italic; color: var(--orange);">
+        "Sometimes the best therapist is a pair of trainers and someone who gives a damn."
+      </p>
+    </div>
+    <div class="about-right reveal">
+      <div class="about-card">
+        <h4>No Waiting Lists</h4>
+        <p>Start within days, not months. STRIDE meets you exactly where you are, when you need it.</p>
+      </div>
+      <div class="about-card">
+        <h4>Real Experience</h4>
+        <p>Built by a self-taught runner and coach who has lived what clients go through. Authenticity is the foundation.</p>
+      </div>
+      <div class="about-card">
+        <h4>Evidence-Backed</h4>
+        <p>Running is NICE-recommended for mild-to-moderate depression. This isn't a wellness trend — it's a clinically supported intervention.</p>
+      </div>
+      <div class="about-card">
+        <h4>Mental Health-Aware</h4>
+        <p>Structured physical coaching with a mental health-informed framework. Clear boundaries, proper referral routes, and a safeguarded environment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COACHING ─── -->
+<section id="coaching" style="background: var(--cream); color: var(--black); max-width: 100%; padding: 100px 80px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <p class="section-label" style="color: var(--orange);">1-to-1 Coaching</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 64px;">
+      <h2 class="section-title reveal" style="color: var(--black); margin-bottom: 0;">Work Directly<br>With Calem</h2>
+      <p class="section-body reveal" style="color: #555;">
+        Every coaching client gets a personalised training plan, weekly check-ins, and direct messaging support. 
+        This is coaching with real accountability — not an app, not a spreadsheet, a human who shows up for you.
+      </p>
+    </div>
+    <div class="coaching-grid">
+      <!-- 8 Week -->
+      <div class="coaching-card reveal">
+        <div class="card-label">Most Popular</div>
+        <div class="card-title">8-Week<br>Programme</div>
+        <div class="card-price">£320 <span>total</span></div>
+        <div class="card-desc">£40 per session — ideal for beginners building a foundation and starting to shift their headspace.</div>
+        <ul class="card-features">
+          <li class="card-feature">Weekly 1-hour coached run or video check-in</li>
+          <li class="card-feature">Personalised training plan (beginner to intermediate)</li>
+          <li class="card-feature">Messaging support between sessions</li>
+          <li class="card-feature">Goal-setting and milestone tracking</li>
+          <li class="card-feature">Mental health-aware coaching framework</li>
+        </ul>
+        <a href="#contact" class="card-btn">Get Started</a>
+      </div>
+      <!-- 12 Week -->
+      <div class="coaching-card featured reveal" style="transition-delay: 0.1s;">
+        <div class="card-badge">Best Value</div>
+        <div class="card-label">Recommended</div>
+        <div class="card-title">12-Week<br>Programme</div>
+        <div class="card-price">£440 <span>total</span></div>
+        <div class="card-desc">£37 per session — real transformation happens here. Three months to build identity, direction, and habit.</div>
+        <ul class="card-features">
+          <li class="card-feature">Everything in the 8-week programme</li>
+          <li class="card-feature">Extended milestone tracking with race goals</li>
+          <li class="card-feature">Progress photos and metrics review</li>
+          <li class="card-feature">Option to join a group cohort mid-programme</li>
+          <li class="card-feature">Priority booking for follow-on retainer</li>
+        </ul>
+        <a href="#contact" class="card-btn">Get Started</a>
+      </div>
+      <!-- Retainer -->
+      <div class="coaching-card reveal" style="transition-delay: 0.2s;">
+        <div class="card-label">Post-Programme</div>
+        <div class="card-title">Monthly<br>Retainer</div>
+        <div class="card-price">£120 <span>/month</span></div>
+        <div class="card-desc">For those who've completed a programme and want ongoing accountability as they continue to grow.</div>
+        <ul class="card-features">
+          <li class="card-feature">Monthly 1-hour check-in session</li>
+          <li class="card-feature">Updated training plan each month</li>
+          <li class="card-feature">Messaging access throughout</li>
+          <li class="card-feature">Race and event planning support</li>
+          <li class="card-feature">Community membership included</li>
+        </ul>
+        <a href="#contact" class="card-btn">Get Started</a>
+      </div>
+    </div>
+    <p style="font-size: 13px; color: #888; margin-top: 24px; text-align: center;">
+      All programmes begin with a free 30-minute discovery call. No commitment required. &nbsp;·&nbsp; 
+      <a href="#contact" style="color: var(--orange); text-decoration: none; font-weight: 600;">Book yours →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ─── PROGRAMMES ─── -->
+<section id="programmes">
+  <div class="programmes-header">
+    <div class="reveal">
+      <p class="section-label">Group Programmes</p>
+      <h2 class="section-title">Run Together.<br>Change Together.</h2>
+    </div>
+    <p class="section-body reveal">
+      The social element of a group isn't a compromise — it's part of the medicine. Peer connection is itself therapeutic. 
+      Group cohorts run every 8 weeks, in-person locally and online across England.
+    </p>
+  </div>
+  <div class="programme-cards">
+    <div class="programme-card dark reveal">
+      <div class="prog-label">In-Person</div>
+      <div class="prog-title">Local Group Programme</div>
+      <div class="prog-desc">
+        Weekly group runs with a debrief session. WhatsApp group for mid-week accountability. 6–12 participants per cohort. 
+        The shared experience of running together creates something that solo coaching can't replicate.
+      </div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;">
+        <li style="font-size: 13px; color: var(--mid);">→ 6–12 participants per cohort</li>
+        <li style="font-size: 13px; color: var(--mid);">→ Weekly group run + debrief</li>
+        <li style="font-size: 13px; color: var(--mid);">→ WhatsApp accountability group</li>
+        <li style="font-size: 13px; color: var(--mid);">→ 8 weeks structured programme</li>
+      </ul>
+      <div class="prog-price">£180–£220 <small>per person</small></div>
+      <a href="#contact" class="prog-btn">Register Interest</a>
+    </div>
+    <div class="programme-card reveal" style="transition-delay: 0.1s;">
+      <div class="prog-label">Online</div>
+      <div class="prog-title">Online Group Programme</div>
+      <div class="prog-desc">
+        Zoom-based group check-ins combined with personalised training plans. England-wide reach from day one. 
+        Lower cost, same accountability, built for people who can't make in-person sessions.
+      </div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;">
+        <li style="font-size: 13px; color: var(--mid);">→ Weekly Zoom group call</li>
+        <li style="font-size: 13px; color: var(--mid);">→ Personalised training plans</li>
+        <li style="font-size: 13px; color: var(--mid);">→ Available across England</li>
+        <li style="font-size: 13px; color: var(--mid);">→ 8 weeks structured programme</li>
+      </ul>
+      <div class="prog-price">£120–£160 <small>per person</small></div>
+      <a href="#contact" class="prog-btn">Register Interest</a>
+    </div>
+    <div class="programme-card reveal" style="transition-delay: 0.2s;">
+      <div class="prog-label">Self-Guided</div>
+      <div class="prog-title">Digital Programme</div>
+      <div class="prog-desc">
+        Everything you need to get started, at your own pace. STRIDE's structured 8-week framework, 
+        delivered as a self-guided plan you work through independently. Perfect if 1-to-1 coaching isn't the right fit yet.
+      </div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;">
+        <li style="font-size: 13px; color: var(--mid);">→ Full 8-week structured plan</li>
+        <li style="font-size: 13px; color: var(--mid);">→ Mental health-informed framework</li>
+        <li style="font-size: 13px; color: var(--mid);">→ Downloadable resources</li>
+        <li style="font-size: 13px; color: var(--mid);">→ Community access included</li>
+      </ul>
+      <div class="prog-price">£35 <small>one-off</small></div>
+      <a href="#contact" class="prog-btn">Register Interest</a>
+    </div>
+    <div class="programme-card reveal" style="transition-delay: 0.3s;">
+      <div class="prog-label">Schools & Organisations</div>
+      <div class="prog-title">Workshops & Talks</div>
+      <div class="prog-desc">
+        STRIDE delivers running and mental health workshops to schools, colleges, and youth organisations. 
+        Half-day workshops, assembly talks, and university mental health week sessions available.
+      </div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;">
+        <li style="font-size: 13px; color: var(--mid);">→ Assembly / keynote: £150–£300</li>
+        <li style="font-size: 13px; color: var(--mid);">→ Half-day school workshop: £300–£500</li>
+        <li style="font-size: 13px; color: var(--mid);">→ University session: £400–£800</li>
+        <li style="font-size: 13px; color: var(--mid);">→ Tailored to your audience</li>
+      </ul>
+      <div class="prog-price" style="font-size: 24px;">Enquire for pricing</div>
+      <a href="#contact" class="prog-btn">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY RUNNING ─── -->
+<section id="why" style="background: rgba(232,79,43,0.04);">
+  <div class="reveal">
+    <p class="section-label">The Evidence</p>
+    <h2 class="section-title">Why Running<br>Works.</h2>
+    <p class="section-body" style="margin-bottom: 0;">
+      This isn't a wellness trend. Running is a clinically supported, zero-barrier intervention — 
+      NICE-recommended for mild-to-moderate depression. Here's why it works.
+    </p>
+  </div>
+  <div class="why-grid">
+    <div class="why-block reveal">
+      <div class="why-num">01</div>
+      <div class="why-title">Neurochemistry</div>
+      <div class="why-desc">Running reduces cortisol, releases endorphins, and increases BDNF — the brain's growth factor linked to learning, memory, and mood. The effects are measurable within 20 minutes.</div>
+    </div>
+    <div class="why-block reveal" style="transition-delay: 0.1s;">
+      <div class="why-num">02</div>
+      <div class="why-title">Clinical Backing</div>
+      <div class="why-desc">Multiple clinical studies show running reduces depressive symptoms comparably to antidepressant medication at 16 weeks. NICE lists exercise as a first-line treatment for depression.</div>
+    </div>
+    <div class="why-block reveal" style="transition-delay: 0.2s;">
+      <div class="why-num">03</div>
+      <div class="why-title">Identity & Direction</div>
+      <div class="why-desc">Progressive training builds self-efficacy. Each week you run further than you have before. That sense of growth transfers — people who feel capable in running start to feel capable everywhere.</div>
+    </div>
+    <div class="why-block reveal" style="transition-delay: 0.3s;">
+      <div class="why-num">04</div>
+      <div class="why-title">Zero Barrier</div>
+      <div class="why-desc">You don't need a gym membership, a diagnosis, a referral, or expensive equipment. You need a pair of trainers. That's what makes running the most accessible intervention there is.</div>
+    </div>
+    <div class="why-block reveal" style="transition-delay: 0.4s;">
+      <div class="why-num">05</div>
+      <div class="why-title">Community</div>
+      <div class="why-desc">Parkrun, Strava, race culture — running has a booming, inclusive community for young people. STRIDE connects clients into that world, replacing isolation with identity and belonging.</div>
+    </div>
+    <div class="why-block reveal" style="transition-delay: 0.5s;">
+      <div class="why-num">06</div>
+      <div class="why-title">Results Are Visible</div>
+      <div class="why-desc">Running gives you data. Pace, distance, time — you can see yourself improving week by week. Measurable progress is one of the most powerful motivators in behaviour change.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials" style="background: rgba(245,240,232,0.03); border-top: 1px solid rgba(245,240,232,0.08); border-bottom: 1px solid rgba(245,240,232,0.08); padding: 100px 80px; max-width: 100%;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <p class="section-label reveal">What People Say</p>
+    <h2 class="section-title reveal">Real Results.<br>Real People.</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">I started running because I had nothing else going on. Three months later I ran a 10k and I actually feel like myself again. I didn't expect it to work this much.</div>
+        <div class="testi-author">
+          <div class="testi-name">Jamie, 21</div>
+          <div class="testi-detail">12-Week Programme · Manchester</div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay: 0.1s;">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">The difference between this and therapy is that I'm actually doing something. Calem doesn't let you make excuses — he just gets you out the door and talks to you like a real person.</div>
+        <div class="testi-author">
+          <div class="testi-name">Sophie, 19</div>
+          <div class="testi-detail">8-Week Programme · Online</div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay: 0.2s;">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">I was on a waiting list for 14 weeks when I found STRIDE. I started the same week. By the time my therapy appointment came through I genuinely didn't feel like I needed it anymore.</div>
+        <div class="testi-author">
+          <div class="testi-name">Marcus, 23</div>
+          <div class="testi-detail">Group Programme · London</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <p class="section-label reveal">Book a Call</p>
+      <h2 class="section-title reveal">Let's Talk.<br>No Commitment.</h2>
+      <p class="section-body reveal" style="margin-bottom: 40px;">
+        The discovery call is free, 30 minutes, and completely no-pressure. We'll talk about where you're at, what you're looking for, and whether STRIDE is the right fit.
+      </p>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name" id="firstName">
+          </div>
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" placeholder="e.g. 20" id="age" min="14" max="35">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="hello@email.com" id="email">
+        </div>
+        <div class="form-group">
+          <label>What are you interested in?</label>
+          <select id="interest">
+            <option value="" disabled selected>Select an option</option>
+            <option>Free Discovery Call</option>
+            <option>8-Week 1-to-1 Coaching</option>
+            <option>12-Week 1-to-1 Coaching</option>
+            <option>Group Programme (In-Person)</option>
+            <option>Group Programme (Online)</option>
+            <option>Digital Self-Guided Programme</option>
+            <option>School / Organisation Workshop</option>
+            <option>Monthly Retainer</option>
+            <option>Just want to know more</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell me a bit about where you're at (optional)</label>
+          <textarea placeholder="No pressure — a sentence or two is fine. I just want to understand what you're dealing with before we speak." id="message"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send & Book a Call</button>
+        <p class="form-note">
+          Your information is kept confidential and will only be used to get in touch about your enquiry. 
+          STRIDE does not share personal information with third parties.
+        </p>
+        <div class="form-success" id="formSuccess">
+          <strong>Done — you're on the list.</strong><br>
+          Calem will be in touch within 48 hours to book your discovery call. Check your email (and spam just in case).
+        </div>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <div class="contact-info">
+        <h3>You Don't Have To Figure This Out Alone.</h3>
+        <p>Most people who reach out to STRIDE don't know exactly what they need. That's fine. The call is just a conversation — it doesn't lock you into anything.</p>
+      </div>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="detail-label">Email</div>
+          <div class="detail-value"><a href="mailto:hello@striderun.co.uk">hello@striderun.co.uk</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="detail-label">Website</div>
+          <div class="detail-value"><a href="http://striderun.co.uk">striderun.co.uk</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="detail-label">Instagram</div>
+          <div class="detail-value"><a href="https://instagram.com/striderun" target="_blank">@striderun</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="detail-label">YouTube</div>
+          <div class="detail-value"><a href="https://youtube.com/@striderun" target="_blank">@striderun</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="detail-label">Based In</div>
+          <div class="detail-value">England · Coaching available online UK-wide</div>
+        </div>
+        <div class="contact-detail">
+          <div class="detail-label">Discovery Call</div>
+          <div class="detail-value">Free · 30 minutes · Zero pressure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div>
+    <div class="footer-logo">STRIDE</div>
+    <div class="footer-tagline" style="margin-top: 4px;">Run Your Way Out</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#coaching">Coaching</a></li>
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#why">Why Running</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p style="font-size: 12px; color: var(--mid);">© 2025 STRIDE · Confidential</p>
+</footer>
+
+<script>
+  // ─── Mobile Menu ───
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+  }
+
+  // ─── Scroll Reveal ───
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ─── Form Submit ───
+  function submitForm() {
+    const name = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const interest = document.getElementById('interest').value;
+
+    if (!name || !email || !interest) {
+      alert('Please fill in your name, email, and what you\'re interested in.');
+      return;
+    }
+
+    // In production: connect to Formspree, Netlify Forms, or your own backend
+    // For now, show success state
+    document.querySelector('.contact-form').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+
+    // Log to console for testing (remove in production)
+    console.log('Enquiry:', { name, email, interest,
+      age: document.getElementById('age').value,
+      message: document.getElementById('message').value
+    });
+  }
+
+  // ─── Nav background on scroll ───
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 40) {
+      nav.style.borderBottomColor = 'rgba(245,240,232,0.12)';
+    } else {
+      nav.style.borderBottomColor = 'rgba(245,240,232,0.07)';
+    }
+  });
+</script>
+</body>
+</html>
